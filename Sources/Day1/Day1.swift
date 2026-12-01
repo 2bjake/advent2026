@@ -2,15 +2,14 @@ import Algorithms
 import AdventUtilities
 
 func makeMap() -> [Substring: Int] {
-    var idToCounts = [Substring: Int]()
-    for i in input.split(separator: "\n") {
-        idToCounts[i, default: 0] += 1
+    input.split(separator: "\n").reduce(into: [:]) { result, value in
+        result[value, default: 0] += 1
     }
-    return idToCounts
 }
 
 func findProduct(isMax: Bool) -> Int {
-    makeMap().max(count: 3, sortedBy: sorter(for: \.value, by: isMax ? (<) : (>)))
+    makeMap()
+        .max(count: 3, sortedBy: sorter(for: \.value, by: isMax ? (<) : (>)))
         .map(\.key)
         .compactMap(Int.init)
         .reduce(1, *)
