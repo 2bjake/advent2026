@@ -7,8 +7,7 @@ func makeCostMap() -> [String: Int] {
         result[value.element] = value.offset
     }
 
-    var costMap = [String: Int]()
-    costMap = waypoints.reduce(into: costMap) { result, value in
+    var costMap: [String: Int] = waypoints.reduce(into: [:]) { result, value in
         result["\(value)\(value)"] = 6
     }
 
@@ -33,14 +32,12 @@ public func partOne() {
 public func partTwo() {
     let costMap = makeCostMap()
 
-    var counts = input.reduce(into: [Character: Int]()) { result, value in result[value, default: 0] += 1 }
-
-    var cost = counts["r", default: 0] * 6
-    counts["r"] = nil
+    let counts: [Character: Int] = input.reduce(into: [:]) { result, value in result[value, default: 0] += 1 }
+    var cost = 0
     var location = Character("r")
 
-    var waypoints = ArraySlice("oygbv")
-    while let waypoint = waypoints.popLast() {
+    let orderedFurthestWaypoints = "rvbgyo"
+    for waypoint in orderedFurthestWaypoints {
         guard let count = counts[waypoint], count > 0 else { continue }
         cost += costMap["\(location)\(waypoint)"]!
         cost += (counts[waypoint]! - 1) * 6
