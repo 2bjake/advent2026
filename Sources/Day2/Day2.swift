@@ -1,9 +1,9 @@
 import Algorithms
 
 func makeCostMap() -> [String: Int] {
-    let waypoints = Array("roygbv")
 
-    let wayPointPositions = waypoints.enumerated().reduce(into: [Character: Int]()) { result, value in
+    let waypoints = "roygbv"
+    let wayPointPositions: [Character: Int] = waypoints.enumerated().reduce(into: [:]) { result, value in
         result[value.element] = value.offset
     }
 
@@ -24,7 +24,7 @@ public func partOne() {
     let costMap = makeCostMap()
 
     let cost = "r\(input)".windows(ofCount: 2).reduce(0) { result, value in
-        return result + costMap[String(value)]!
+        result + costMap[String(value)]!
     }
     print(cost) // 3690
 }
